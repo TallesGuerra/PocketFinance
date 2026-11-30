@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.fiancasdebolso"
+    namespace = "com.tallesguerra.pocketfinance"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.fiancasdebolso"
+        applicationId = "com.tallesguerra.pocketfinance"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
@@ -17,10 +17,19 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-
+    signingConfigs {
+        create("release") {
+            storeFile = file("pocketfinance.jks")
+            storePassword = "SUA_SENHA"
+            keyAlias = "pocketfinance"
+            keyPassword = "SUA_SENHA"
+        }
+    }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
