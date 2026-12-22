@@ -21,5 +21,9 @@ local.properties
 .idea/.name
 .idea/material_theme_project_new.xml
 
+# Keystore de assinatura (nunca commitar)
+*.jks
+*.keystore
+
 # Saída acidental de terminal
 /adb

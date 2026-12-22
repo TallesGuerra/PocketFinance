@@ -1,11 +1,20 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
 
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
 android {
-    namespace = "com.tallesguerra.pocketfinance"
+    // namespace = pacote do código-fonte (resolve ".FinancasApp" no Manifest).
+    // applicationId = identificador na Play Store. Podem ser diferentes.
+    namespace = "com.example.pocketfinance"
     compileSdk = 35
 
     defaultConfig {
@@ -17,17 +26,29 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    // Senhas lidas do local.properties (fora do git):
+    //   KEYSTORE_PASSWORD=...
+    //   KEY_PASSWORD=...
+    val keystoreFile = rootProject.file("pocketfinance.jks")
+    val keystorePassword = localProps.getProperty("KEYSTORE_PASSWORD")
+    val keyPasswordProp = localProps.getProperty("KEY_PASSWORD")
+    val canSignRelease = keystoreFile.exists() && keystorePassword != null && keyPasswordProp != null
+
     signingConfigs {
-        create("release") {
-            storeFile = file("pocketfinance.jks")
-            storePassword = "SUA_SENHA"
-            keyAlias = "pocketfinance"
-            keyPassword = "SUA_SENHA"
+        if (canSignRelease) {
+            create("release") {
+                storeFile = keystoreFile
+                storePassword = keystorePassword
+                keyAlias = "pocketfinance"
+                keyPassword = keyPasswordProp
+            }
         }
     }
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            if (canSignRelease) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
