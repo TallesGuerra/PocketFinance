@@ -1,8 +1,9 @@
-package com.example.pocketfinance.ui
+package com.example.pocketfinance.ui.navigation
 
 
 import com.example.pocketfinance.ui.onboarding.OnboardingScreen
 import android.content.Context
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -18,6 +19,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
@@ -30,28 +33,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.pocketfinance.data.local.entity.TransactionEntity
 import com.example.pocketfinance.data.repository.TransactionRepository
+import com.example.pocketfinance.ui.ViewModelFactory
 import com.example.pocketfinance.ui.add_transaction.AddTransactionScreen
 import com.example.pocketfinance.ui.add_transaction.AddTransactionViewModel
 import com.example.pocketfinance.ui.history.HistoryScreen
 import com.example.pocketfinance.ui.history.HistoryViewModel
 import com.example.pocketfinance.ui.home.HomeScreen
 import com.example.pocketfinance.ui.home.HomeViewModel
-
-sealed class BottomNavItem(val route: String, val label: String, val icon: ImageVector) {
-    object Home : BottomNavItem("home", "Início", Icons.Default.Home)
-    object Extrato : BottomNavItem("extrato", "Extrato", Icons.AutoMirrored.Filled.List)
-    object Nova : BottomNavItem("nova", "Adicionar", Icons.Default.Add)
-    object Perfil : BottomNavItem("perfil", "Perfil", Icons.Default.Person)
-}
-
-val bottomNavItems = listOf(
-    BottomNavItem.Home,
-    BottomNavItem.Extrato,
-    BottomNavItem.Nova,
-    BottomNavItem.Perfil
-)
-
-private val bottomNavRoutes = bottomNavItems.map { it.route }.toSet()
 
 @Composable
 fun AppNavigation(repository: TransactionRepository) {
@@ -94,7 +82,7 @@ fun AppNavigation(repository: TransactionRepository) {
         NavHost(
             navController = navController,
             startDestination = startDestination,
-            modifier = androidx.compose.ui.Modifier.padding(paddingValues)
+            modifier = Modifier.padding(paddingValues)
     ) {
         composable("onboarding") {
             OnboardingScreen(onFinish = {
@@ -134,9 +122,9 @@ fun AppNavigation(repository: TransactionRepository) {
 }
     @Composable
     fun ProfilePlaceholder() {
-        androidx.compose.foundation.layout.Box(
-            modifier = androidx.compose.ui.Modifier.fillMaxSize(),
-            contentAlignment = androidx.compose.ui.Alignment.Center
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
         ) {
             Text("Perfil — em breve")
         }
