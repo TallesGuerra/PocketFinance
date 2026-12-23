@@ -11,12 +11,7 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.ui.graphics.vector.ImageVector
 
-/**
- * Todas as rotas do app num único lugar.
- * Para navegar: navController.navigate(Screen.Home.route)
- */
 sealed class Screen(val route: String) {
-
     data object Onboarding : Screen("onboarding")
 
     // Abas da bottom navigation
@@ -37,10 +32,6 @@ sealed class Screen(val route: String) {
     }
 }
 
-/**
- * Uma aba da bottom navigation.
- * Ícone preenchido quando selecionada, contornado quando não (padrão do Material 3).
- */
 data class BottomNavItem(
     val screen: Screen,
     val label: String,
@@ -50,7 +41,17 @@ data class BottomNavItem(
 
 val bottomNavItems = listOf(
     BottomNavItem(Screen.Home, "Início", Icons.Filled.Home, Icons.Outlined.Home),
-    BottomNavItem(Screen.History, "Extrato", Icons.AutoMirrored.Filled.ReceiptLong, Icons.AutoMirrored.Outlined.ReceiptLong),
-    BottomNavItem(Screen.Statistics, "Estatísticas", Icons.Filled.BarChart, Icons.Outlined.BarChart),
+    BottomNavItem(
+        Screen.History,
+        "Extrato",
+        Icons.AutoMirrored.Filled.ReceiptLong,
+        Icons.AutoMirrored.Outlined.ReceiptLong
+    ),
+    BottomNavItem(
+        Screen.Statistics,
+        "Estatísticas",
+        Icons.Filled.BarChart,
+        Icons.Outlined.BarChart
+    ),
     BottomNavItem(Screen.Profile, "Perfil", Icons.Filled.Person, Icons.Outlined.Person),
 )
